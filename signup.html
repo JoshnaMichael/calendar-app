@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Calendar App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container" style="max-width: 360px; margin: 80px auto;">
+        <h2 style="text-align:center; margin-bottom:20px;">Create Account</h2>
+        <input type="text" id="newUser" placeholder="Username">
+        <input type="password" id="newPass" placeholder="Password">
+        <button type="button" onclick="signUp()">Sign Up</button>
+        <p style="text-align:center; margin-top:15px; font-size:0.9rem;">
+            Already have an account? <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <script>
+        function signUp() {
+            const user = document.getElementById('newUser').value.trim();
+            const pass = document.getElementById('newPass').value;
+            if (!user || !pass) {
+                alert('Both fields required');
+                return;
+            }
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            if (users[user]) {
+                alert('Username already taken');
+                return;
+            }
+            users[user] = pass;
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Account created! Please log in.');
+            window.location = 'login.html';
+        }
+    </script>
+</body>
+</html>

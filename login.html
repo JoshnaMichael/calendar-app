@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Calendar App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container" style="max-width: 360px; margin: 80px auto;">
+        <h2 style="text-align:center; margin-bottom:20px;">Sign In</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button type="button" onclick="login()">Login</button>
+        <p style="text-align:center; margin-top:15px; font-size:0.9rem;">
+            Don't have an account? <a href="signup.html">Sign up</a>
+        </p>
+    </div>
+
+    <script>
+        function login() {
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value;
+            if (!user || !pass) {
+                alert('Both fields required');
+                return;
+            }
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            if (users[user] && users[user] === pass) {
+                localStorage.setItem('loggedInUser', user);
+                window.location = 'index.html';
+            } else {
+                alert('Invalid credentials');
+            }
+        }
+    </script>
+</body>
+</html>
